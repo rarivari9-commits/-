@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#100d0a">
+  <meta name="description" content="Нрайт Ксалотль — Чайный кузнец. История, которая начинается при свече.">
+  <title>Нрайт · История при свече</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="rulebook.css">
+
+</head>
+<body>
+  <main id="experience" aria-label="Интерактивная анкета Нрайт">
+    <canvas id="scene" aria-label="Огниво в темноте. Зажгите свечу, чтобы осмотреть стол."></canvas>
+    <div class="cinema-vignette" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+    <div id="scene-fade" class="scene-fade" aria-hidden="true"></div>
+
+    <div id="loading" class="loading" role="status">
+      <span></span>
+    </div>
+
+    <button id="ignite-button" class="scene-target" type="button" aria-label="Зажгите свечу" hidden></button>
+    <button id="flame-button" class="scene-target" type="button" aria-label="Погасить пламя свечи" hidden></button>
+    <button id="card-button" class="scene-target card-target" type="button" aria-label="Открыть свиток «Облик»" hidden></button>
+    <button id="case-button" class="scene-target case-target" type="button" aria-label="Открыть футляр с пером" hidden></button>
+
+    <button id="needle-button" class="scene-target" type="button" aria-label="Опустить иглу проигрывателя" aria-pressed="false" hidden></button>
+    <input id="music-volume" class="scene-target volume-target" type="range" min="0" max="100" step="1" value="22" aria-label="Громкость проигрывателя" hidden>
+
+    <button id="lantern-button" class="scene-target" type="button" aria-label="Погасить свечу в фонаре" hidden></button>
+    <button id="window-card-button" class="scene-target card-target" type="button" aria-label="Открыть свиток «Нрав»" hidden></button>
+    <button id="return-flint-button" class="scene-target" type="button" aria-label="Вернуться к началу через огниво" hidden></button>
+    <button id="book-button" class="scene-target book-target" type="button" aria-label="Открыть книгу Нрайт" hidden></button>
+
+    <div class="scene-invitation" aria-live="polite">
+      <p id="hint">Зажгите свечу</p>
+      <p id="hint-detail"></p>
+    </div>
+
+    <section id="fallback" class="fallback" hidden aria-label="Анкета Нрайт">
+      <p>Объёмная сцена недоступна в этом браузере.<br>Нажмите на карту, чтобы открыть свиток.</p>
+      <button id="fallback-card" type="button" aria-label="Открыть свиток «Облик»">
+        <img src="assets/nrait-card.png" alt="Пиксельная карта Нрайт">
+      </button>
+    </section>
+
+    <section id="scroll-panel" class="scroll-panel" role="dialog" aria-modal="true" aria-labelledby="scroll-title" hidden tabindex="-1">
+      <div class="scroll-rod scroll-rod-top" aria-hidden="true"></div>
+      <button id="close-scroll" class="close-scroll" type="button" aria-label="Свернуть свиток"><span aria-hidden="true"></span></button>
+      <div class="scroll-paper">
+        <div class="paper-frame" aria-hidden="true"></div>
+        <div class="scroll-content">
+          <div class="scroll-heading">
+            <h2 id="scroll-title">ОБЛИК</h2>
+            <div class="chapter-rule" aria-hidden="true"><span></span><svg viewBox="0 0 28 18"><path d="m14 2 6 7-6 7-6-7Z"/><path d="M1 9h6m14 0h6"/></svg><span></span></div>
+          </div>
+
+          <div id="appearance-content">
+          <dl class="character-details">
+            <div class="name-entry">
+              <dt>Имя</dt>
+              <dd id="character-name" class="character-name">Нрайт</dd>
+              <dd id="character-alias" class="name-note">Нрайт Ксалотль / Чайный кузнец</dd>
+            </div>
+            <div class="paired-details">
+              <div><dt>Народ</dt><dd id="character-people">Человек</dd></div>
+              <div><dt>Пол</dt><dd id="character-gender">Женский</dd></div>
+            </div>
+            <div class="age-entry">
+              <dt>Возраст</dt>
+              <dd><span id="character-age">30 лет</span> <span id="character-apparent-age" class="age-note">Выглядит на 20</span></dd>
+            </div>
+          </dl>
+
+          <section class="appearance" aria-labelledby="appearance-title">
+            <div class="appearance-label"><span></span><h3 id="appearance-title">ВНЕШНОСТЬ</h3><span></span></div>
+            <div class="photo-fastening">
+              <span class="photo-seam" aria-hidden="true"></span>
+              <button id="photo-tab" class="photo-tab" type="button" aria-label="Развернуть фотографии Нрайт" aria-expanded="false" aria-controls="photo-accordion"><span aria-hidden="true"></span></button>
+            </div>
+            <div id="photo-accordion" class="photo-accordion" aria-hidden="true" inert>
+              <div class="photo-accordion-inner"><div id="photo-stack" class="photo-stack"></div></div>
+            </div>
+          </section>
+          </div>
+          <dl id="nature-content" class="nature-details" hidden>
+            <div><dt>Характер</dt><dd id="nature-character"></dd></div>
+            <div><dt>Сильные стороны</dt><dd id="nature-strengths"></dd></div>
+            <div><dt>Слабости</dt><dd id="nature-weaknesses"></dd></div>
+          </dl>
+          <div class="scroll-footer" aria-hidden="true"><span></span>✧<span></span></div>
+        </div>
+      </div>
+      <div class="scroll-rod scroll-rod-bottom" aria-hidden="true"></div>
+    </section>
+  </main>
+  <noscript><div class="noscript-note">Чтобы погасить свечу и открыть свиток, включите JavaScript в браузере.</div></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
